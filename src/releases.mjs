@@ -3,12 +3,114 @@
 // from the release manifest of the engine repository (distribution/releases/vX.Y.Z.json), which
 // records the published SHA256SUMS file and every archive. The staging program checks that this
 // table still equals that manifest before it writes the action's repository, so a version lists
-// every archive its release publishes: the two musl archives of 0.12.0 are pinned, although
-// targetFor() only chooses glibc archives on Linux.
+// every archive its release publishes: the two musl archives of 0.13.0, 0.12.3, 0.12.1 and 0.12.0
+// are pinned, although targetFor() only chooses glibc archives on Linux.
 export const REPOSITORY = 'qrcode-ai-com/qrcode-barcode-scanner-rust';
-export const DEFAULT_VERSION = '0.12.0';
+export const DEFAULT_VERSION = '0.13.0';
 
 export const RELEASES = Object.freeze({
+  '0.13.0': Object.freeze({
+    tag: 'v0.13.0',
+    sums: 'd16017ca333a430863478b33f8fda931c2edb94441356d06ccd73a5f477634f2',
+    archives: Object.freeze({
+      'aarch64-apple-darwin': Object.freeze({
+        sha256: '82467e7cde4b5fdc447075e5a143f2bcb042d5450f36e220de0778b9d968610b',
+        executable: '98f0d717171a27fa6b1f5b8577d9f5b2b7da240cfe908742397e5a116ed35737',
+      }),
+      'aarch64-unknown-linux-gnu': Object.freeze({
+        sha256: '3b25bb544b3f444c45720b60fd4bdd87c5652cc39e21a4383f9da6bdb602daea',
+        executable: 'aad0b5c8e231af554454bd0a7d00a5dbbed11c5ab21b5246c7c04ec0607006dd',
+      }),
+      'aarch64-unknown-linux-musl': Object.freeze({
+        sha256: '1d2e80d526a00374e4b18a9e743c8d151f09daf8b2df732bdb527ddf7df9357b',
+        executable: '36887e5a95e4d5fe49442620218aa6b8089df0afacc7fb7c960630a2cea00f58',
+      }),
+      'x86_64-apple-darwin': Object.freeze({
+        sha256: '0f4ec7a3a1a84d14127a2dae34d48967f24c73640cd5877de41b3ccb464dfa4e',
+        executable: '890718f7fbfd05170c2544b98161f0bd92c6ec361777724e783b519fe310ace3',
+      }),
+      'x86_64-pc-windows-msvc': Object.freeze({
+        sha256: 'c5e8e0ad6d120dcb582649ca3622e3ffeee2c9fc07847dbf72d6737a8e094a25',
+        executable: '9bf8fc3af52ce8c61e2639b6838eb85598973ab730b53bc27862f24f9ee73d2a',
+      }),
+      'x86_64-unknown-linux-gnu': Object.freeze({
+        sha256: '97faaccc9ab0bdca5059c285538debfa41ca8bdaf92acc146efd138b35411265',
+        executable: '067af1ad219ab3bd546a62b051c5638e71c3acd6f5c6cb02be837451d3f09cdb',
+      }),
+      'x86_64-unknown-linux-musl': Object.freeze({
+        sha256: '09e3cc2ef5fa6ec4333ff9944bc0c22a2c1472490667caa464572565b3c2e697',
+        executable: 'ab42b7d5cb0488f01357db88a6c0ea44de49a6cb290d62d97ae099b0e49f165d',
+      }),
+    }),
+  }),
+  '0.12.3': Object.freeze({
+    tag: 'v0.12.3',
+    sums: '2cfd1dc284519665cfd8ede212879743a38e75deb985e67be499cfae711c78a2',
+    archives: Object.freeze({
+      'aarch64-apple-darwin': Object.freeze({
+        sha256: '107c45facc2aae95c745076a88e09f5ad3ad6eef1d6cbff7de8e0e93495cd361',
+        executable: '9dffa08140fe24850aa2acf6c0e978ba4d187573f25c6eb7aeba01093895596e',
+      }),
+      'aarch64-unknown-linux-gnu': Object.freeze({
+        sha256: '34b395dcd8a845acec2808a5b5734d8f7fa9004cea1e3b1a213c5e0a52c33998',
+        executable: '4cb70c429adbc3208091876b5968c1200c89ff7a3242983a8b4c5d3efa03ccb7',
+      }),
+      'aarch64-unknown-linux-musl': Object.freeze({
+        sha256: 'a54e2c74e99d74b1e61ce36ee4db19c2fd450e352d8ffe38131b3673920b8aae',
+        executable: '88200fc965c185fc432c3d453bc8eb66e20f0e5684dcf4e378606f7314082530',
+      }),
+      'x86_64-apple-darwin': Object.freeze({
+        sha256: '9677ce490b534cf301a256c5b57bb9868ea708463ce3c052197162b9d14162df',
+        executable: '728008c757c1928e66d5c852a8e7c68e76f12c469619e2e6700a388699af0e3b',
+      }),
+      'x86_64-pc-windows-msvc': Object.freeze({
+        sha256: '5ba12ddb907c5dbc9bdc369de91600dc6821a082b09521e87cfec99c3bdb4ed8',
+        executable: 'df0153332af0a15b63fb2af5deda4978521084e303ee4d6ed5cce3ec11f3348c',
+      }),
+      'x86_64-unknown-linux-gnu': Object.freeze({
+        sha256: 'c4d8126e84bb295b895f14b9050de6a1a670a6623cc1bd8fd62199647a7c9a03',
+        executable: '96ab5c6460962fcab9572a54eaf3a9e5f15dd51f26b06de434fe710c32437518',
+      }),
+      'x86_64-unknown-linux-musl': Object.freeze({
+        sha256: 'e4e98b0080e0924627bfef1b7d0e7da8d49baad3c9a35ad493caf0f0606b7250',
+        executable: 'd4817dab257630bdffcb86cd237afeed104fa1b123d82301b23fe5d0b3fb4d93',
+      }),
+    }),
+  }),
+  '0.12.1': Object.freeze({
+    tag: 'v0.12.1',
+    sums: '9bd29f8aa586dcafefd6cf6e29c2f4ae7a42240a243665d51f90cea0294bd055',
+    archives: Object.freeze({
+      'aarch64-apple-darwin': Object.freeze({
+        sha256: '8d9608bcd7680c1e6a40625c2764b66fc2922e3da92b5dabc21d4238bb145af0',
+        executable: 'bc1346cabf47be1514af9802a1daa5cd4d9fe74c28162062f0869e903c56c6d5',
+      }),
+      'aarch64-unknown-linux-gnu': Object.freeze({
+        sha256: 'ba2af3b5304b0756ba172d38ce9f839fc3b668c38d4a7ab49b719e5f0cfd5789',
+        executable: 'b0ab8be5e1f80c272aaebeb3bfa4423d0558001d8329ccae0c0ebf0d5249d09b',
+      }),
+      'aarch64-unknown-linux-musl': Object.freeze({
+        sha256: '55712a2777f3921df033fd2aa7a1ac921c5fcfe5ade779e4eea6031980716774',
+        executable: '0294a2e1f250753253b2edf0df32751057806a2da6f4b570594644afc944a011',
+      }),
+      'x86_64-apple-darwin': Object.freeze({
+        sha256: 'b8fbd821aae6a0969940aab169befd525755fe834018ced8969328629097fe80',
+        executable: '4f9b60c7c444fbd4dae1b0273f840074c9e49e8e0502cc1df9c258bb542a1bd8',
+      }),
+      'x86_64-pc-windows-msvc': Object.freeze({
+        sha256: '0b75043f656ed534a0db50e7bc97dfe714d193f285b970b77866dec15c12b2fc',
+        executable: '65f53ad3b24363d3740a4e134f3cf7feb92a8f991ea70ed8729daa06c3e83f04',
+      }),
+      'x86_64-unknown-linux-gnu': Object.freeze({
+        sha256: '5e99d584447b03eef3818e14034c12ad09c88f31f8535b5929b0b846203a0665',
+        executable: 'dfbe10313047de7303c2df38f61160e06c9ee3a8c5eaa3b26c6c94cffc7580de',
+      }),
+      'x86_64-unknown-linux-musl': Object.freeze({
+        sha256: '0c51ca4a90afbbb110bb14fe850150d2ac661111df0c4070eca157f0d865becf',
+        executable: '969c37e38876b854ebb16376cf8fda24649b91cff8f433ce6e161b3c7314e29e',
+      }),
+    }),
+  }),
   '0.12.0': Object.freeze({
     tag: 'v0.12.0',
     sums: 'f3d7027a558992f9c07232110d06ee3c07e84d877120165b0e072429cb486691',
